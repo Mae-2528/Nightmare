@@ -1,0 +1,44 @@
+using UnityEngine;
+
+public class RotatingPlatformSmooth : MonoBehaviour
+{
+    public float rotationSpeed = 5f; 
+    private Quaternion targetRotation;
+
+    void Start()
+    {
+        targetRotation = transform.rotation; 
+    }
+
+    void Update()
+    {
+       
+        Vector3 tilt = Vector3.zero;
+
+        
+        if (Input.GetKey(KeyCode.W)) tilt.x = 1f;   
+        if (Input.GetKey(KeyCode.S)) tilt.x = -1f;    
+
+       
+        if (Input.GetKey(KeyCode.A)) tilt.z = 1f;    
+        if (Input.GetKey(KeyCode.D)) tilt.z = -1f;  
+
+        if (tilt != Vector3.zero)
+        {
+            
+            targetRotation = Quaternion.Euler(tilt * 30f);
+        }
+        else
+        {
+            
+            targetRotation = Quaternion.identity;
+        }
+
+        
+        transform.localRotation = Quaternion.Slerp(
+            transform.localRotation,
+            targetRotation,
+            rotationSpeed * Time.deltaTime
+        );
+    }
+}
